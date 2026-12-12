@@ -24,6 +24,30 @@
           "value": "确定最小元可给出各限定谱中实际达到的最小丢番图指数。在最小元存在的情形，解答需给出相符的下界和达到该界的词。"
         }
       },
+      "review": {
+        "boundary_cases": "The period two branch uses every regular binary word. The other branch includes unbounded lengths. The fractional power includes one complete copy, and the empty initial word and exact multiple lengths are permitted.",
+        "correspondence": {
+          "conclusion": "At every eligible period there is an attained exponent at most every exponent in the restricted spectrum. The written answer is to identify the value or prove the failure of attainment for a specific period.",
+          "correspondence": "The final conjuncts exhibit an eligible word realizing the value and impose the correct lower-bound direction for every eligible word. The explicit value or characterization is requested in the frozen statement. The Lean conclusion is the existential optimality and attainment claim.",
+          "definitions": "Definition One dot One and Section Two specify the exponent and fractional powers. Section Three defines the standard word through palindromic closure and uses factor-language equality. Definition Three dot Four specifies regularity.",
+          "hypotheses": "The period is at least two and the block letters run through a cycle of distinct letters. In the binary case all positive run lengths qualify. At larger periods, infinitely many block lengths must be at least three.",
+          "reviewer": "site-review-7Z26N-bc7VKTcKpBhc0XJ95PpzZjuLFYjf8qG2JGVoo",
+          "scope": "The least accumulation point of the restricted spectrum and the infimum of the unrestricted spectrum are separate subquestions. The neighboring optimal lower bound problem overlaps when the bound is attained at a period larger than two.",
+          "source_statement": "The first subquestion of Question Eight dot Six on page forty-six asks for the least element of the restricted Diophantine exponent spectrum defined just above Problem Eight dot Five."
+        },
+        "dependencies": "The target imports Mathlib and states its word and exponent conditions directly. The paper’s strict bound and binary result supply literature context. The finiteness criterion from another question carries no extremal or attainment assertion.",
+        "domains": "Periods and all positions and lengths are natural numbers. Letters are finite indices, words are infinite streams, and the threshold is real. The value of the exponent lies in the extended reals.",
+        "evidence": {
+          "audit_sha256": "eae2cec25100bac251a1520eeff0502ec59f3478a2a02e4b69edf00a3db1c3b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8eeccd8f744bfbd338d9296ee5601ebcaed64ac224e59b7d01cc174d4e6ccc9d"
+        },
+        "nonvacuity": "Positive constant block lengths of three and a cycle through the finite alphabet define a standard word at every allowed period. Its factor language matches itself, so each eligible class is inhabited and an attaining word remains a substantive requirement.",
+        "preparer": "site-publication-92e75bb893c4b924fc79a45e44c13118d34e29a3",
+        "reviewer": "site-review-7Z26N-bc7VKTcKpBhc0XJ95PpzZjuLFYjf8qG2JGVoo",
+        "source_sha256": "83067ffdb51e512dc8983432e01fe6cd4ad2fceae747dca737c93379d6a56532",
+        "target_digest": "c2ea15bce157801143cdf7e761f62725bc1ea97e6227ec76663d9dea1ffae79a"
+      },
       "source": {
         "authors": [
           "Jarkko Peltomäki"
@@ -34,7 +58,7 @@
         "revision": "92e75bb893c4b924fc79a45e44c13118d34e29a3",
         "sha256": "83067ffdb51e512dc8983432e01fe6cd4ad2fceae747dca737c93379d6a56532"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2ea15bce157801143cdf7e761f62725bc1ea97e6227ec76663d9dea1ffae79a"
     }
   }

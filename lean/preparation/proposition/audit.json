@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier includes period two and every larger period, following the domain in Definition Three dot Four.",
+      "clause": "period-domain",
+      "conclusion": "The target asks for the least exponent within each fixed period class and compares values only within that class.",
+      "definitions": "The source periods are integers at least two. The Lean natural domain restricted by the same lower bound gives exactly those indices.",
+      "dependencies": "The alphabet is represented by finite indices. A bijective renaming preserves equality, concatenation, factors, palindromes and lengths.",
+      "hypotheses": "The inequality on the period applies once at the start and governs every eligible word in the resulting spectrum.",
+      "nonvacuity": "All permitted alphabet sizes have a cyclic listing of distinct letters and admit positive block lengths meeting the restriction.",
+      "quantifiers": "The period is universally quantified outside the candidate value and attaining word, so those witnesses can depend on the selected period.",
+      "scope_and_credit": "The domain is from Peltomäki’s Definition Three dot Four and the spectrum paragraph before Problem Eight dot Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The publication uses one-based block labels while the Lean streams begin at zero. At each boundary the next start belongs to the next run.",
+      "clause": "maximal-blocks",
+      "conclusion": "The directive equals the listed letter at every position in each block, and these blocks cover all positions because the starts grow at least one step at a time.",
+      "definitions": "The natural partial quotient is the length of the maximal constant block. Start positions are cumulative sums beginning at zero.",
+      "dependencies": "The adjacent-letter condition uses the cycle argument and the period being at least two, so the chosen lengths are maximal run lengths.",
+      "hypotheses": "Each run is positive and its letter differs from the letter of the next run by cycle periodicity and injectivity.",
+      "nonvacuity": "Successive positive runs have unbounded start positions and cover the natural positions without gaps, allowing one infinite directive.",
+      "quantifiers": "The streams for lengths, start positions, cycle letters and directive letters are chosen for a word, and the block equations hold for every run and offset.",
+      "scope_and_credit": "Peltomäki’s equation Two and the following sentence introduce this block decomposition and the name partial quotients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Across the last-to-first transition, distinctness still holds because the period contains at least two letters.",
+      "clause": "regular-cycle",
+      "conclusion": "These two conditions make the block-letter sequence an infinite repetition of its first period and determine the directive class.",
+      "definitions": "The period belongs to the word of successive block letters. The run lengths may vary across occurrences of the same letter.",
+      "dependencies": "The run-length witnesses and the cyclic block-letter stream together define the letter-by-letter directive.",
+      "hypotheses": "Pairwise distinct initial letters are required together with periodicity, exactly as in the source definition.",
+      "nonvacuity": "The residues of block indices modulo the period give an example of the cycle and visit each alphabet letter infinitely often.",
+      "quantifiers": "The periodicity equation applies at every block index. The injectivity condition tests all pairs within the first period.",
+      "scope_and_credit": "Peltomäki’s Definition Three dot Four puts this regularity condition on an episturmian word’s directive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binary branch permits every sequence of positive run lengths. For larger periods both recurring large lengths and unbounded lengths qualify.",
+      "clause": "restricted-spectrum",
+      "conclusion": "The image of the eligible words under the exponent is the restricted spectrum used in the first subquestion.",
+      "definitions": "For integer run lengths, the specified limit superior is at least three exactly when arbitrarily late block lengths are at least three.",
+      "dependencies": "This equivalence uses that lengths are natural numbers. If there are no late qualifying lengths, all sufficiently late lengths are at most two.",
+      "hypotheses": "The regular period and factor-language conditions govern both branches. The disjunction only supplies the extra choice concerning lengths.",
+      "nonvacuity": "Constant run lengths of three meet all index thresholds for every allowed period. The standard word then provides an eligible word.",
+      "quantifiers": "For every index threshold there is a block at or past that threshold with length at least three, unless the period is two.",
+      "scope_and_credit": "The restricted spectrum is defined by Peltomäki immediately before Problem Eight dot Five. Theorem Six dot Eight gives the same eligibility conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-based initial word becomes index zero. The first directive letter gives a palindrome of length one.",
+      "clause": "palindromic-closure",
+      "conclusion": "Each next central list is the shortest palindrome with the prescribed prefix, which gives the central sequence of the source.",
+      "definitions": "Reversal equality gives palindromicity. Concatenation with a tail gives the prefix relation used in the closure condition.",
+      "dependencies": "Each step extends the current list by at least one letter, yielding nested prefixes of unbounded length and a unique infinite limit.",
+      "hypotheses": "The initial list is empty, and one directive letter is appended before taking each palindromic closure.",
+      "nonvacuity": "Appending the reversal to any prescribed prefix gives a palindrome. A shortest length exists, and the palindrome of that length is forced by the prefix.",
+      "quantifiers": "A single central sequence supplies a shortest closure at every letter index, and the length comparison ranges over every candidate palindrome.",
+      "scope_and_credit": "The construction and notation for central words are due to the definitions in Peltomäki’s Section Three on pages four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both languages include the empty list, and factors may appear at index zero or at any later starting position.",
+      "clause": "factor-language",
+      "conclusion": "The nested central lists exhaust all finite factors of their limit, so the biconditional is equality with the factor language of the standard word.",
+      "definitions": "A factor of the stream is a consecutive list of its letters starting at some position. A factor of a central list is given by splitting off an initial and a final list.",
+      "dependencies": "Nestedness and unbounded lengths place every finite occurrence in the limit inside a finite central prefix, with the converse by prefix inclusion.",
+      "hypotheses": "The factor equality uses the central words built from the same directive as the regularity and partial-quotient conditions.",
+      "nonvacuity": "The limit word itself has that factor language, so eligible words exist for each period with an admissible directive.",
+      "quantifiers": "For every finite list, there is an occurrence in the tested stream exactly when there is an occurrence in some central prefix.",
+      "scope_and_credit": "Peltomäki’s Section Three defines episturmian words by full factor-language equality with the standard word of the directive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty initial word, a one-letter period, an exact number of periods and a final proper partial copy are all allowed. The denominator stays positive.",
+      "clause": "diophantine-exponent",
+      "conclusion": "The periodic suffix is made from its first period repeated through its length, which yields the whole and fractional copies used in the source supremum.",
+      "definitions": "The real ratio divides the entire measured prefix length by the length of its initial word plus one copy of the base word.",
+      "dependencies": "The order on the extended reals supplies the supremum, and the real embedding allows it to take positive infinity when the admissible thresholds are unbounded.",
+      "hypotheses": "The periodic letter comparison begins after the initial word and holds whenever both letters are in the prefix. There must be at least one full copy of a nonempty base word.",
+      "nonvacuity": "Choosing the final letter of any nonempty prefix as a single full copy yields normalized ratio one for arbitrarily long prefixes.",
+      "quantifiers": "The real threshold stays fixed while every length cutoff admits possibly different initial length, positive period, and total prefix length.",
+      "scope_and_credit": "Peltomäki’s Definition One dot One specifies the prefix ratio, and Section Two specifies fractional powers with exponent at least one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single permitted period whose spectrum lacks an attained lower bound witnesses mathematical failure of the universal positive claim. The positive claim includes the binary case.",
+      "clause": "least-element",
+      "conclusion": "The conjuncts require spectrum membership and the lower-bound direction. The statement also asks the solver to identify the exponent as a function of the period or characterize it explicitly.",
+      "definitions": "The least element is a member of the restricted exponent spectrum that lies below all its members in the extended real order.",
+      "dependencies": "The extremal clause uses only the preceding exponent and eligibility definitions. Its existential encoding checks attainability and optimality of a candidate value. The written statement requests its identification.",
+      "hypotheses": "The witness word and each comparison word satisfy the same eligibility predicate for the fixed period, including its binary exception.",
+      "nonvacuity": "The standard word yields examples in the domain. The extended real infimum property alone leaves the membership and attainment obligations open.",
+      "quantifiers": "For each permitted period there is a value and an attaining word in the positive obligation, and the lower bound ranges over every eligible word of that same period.",
+      "scope_and_credit": "This is the least-element subquestion of Peltomäki’s Question Eight dot Six. The neighboring least accumulation point and unrestricted infimum have their own questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8eeccd8f744bfbd338d9296ee5601ebcaed64ac224e59b7d01cc174d4e6ccc9d",
+  "repository": "lean4human/L4H-20261212-001954-770E-LeastDiophantineExponentOfRegularEpisturmianWords",
+  "reviewer_operation": "site-review-7Z26N-bc7VKTcKpBhc0XJ95PpzZjuLFYjf8qG2JGVoo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses account for the period quantifier, maximal blocks, cyclic alphabet, binary exception and large-run threshold, central words, full factor-language equality, arbitrarily long fractional-power prefixes with the prescribed normalized ratio, and the attained lower bound. The original article separately asks for the least accumulation point and the unrestricted infimum, with different obligations. The paper and frozen prose ask to determine the value, and the Lean proposition formalizes existence and attainment of an optimal value in each period.",
+  "source_digest": "83067ffdb51e512dc8983432e01fe6cd4ad2fceae747dca737c93379d6a56532",
+  "target_id": "proposition"
+}

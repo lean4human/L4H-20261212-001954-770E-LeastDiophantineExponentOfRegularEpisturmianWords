@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $d\\ge 2$, let $X_d$ be the set of regular episturmian words of period $d$.",
+      "id": "period-domain",
+      "lean_fragment": "∀ d : ℕ, 2 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A directive word is written in maximal constant blocks $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$, where $a_k\\ge 1$ and $x_k\\ne x_{k+1}$. The partial quotients are the block lengths $a_k$.",
+      "id": "maximal-blocks",
+      "lean_fragment": "(∀ k : ℕ, 0 < a k) ∧\n          starts 0 = 0 ∧\n          (∀ k : ℕ, starts (k + 1) = starts k + a k) ∧\n          (∀ k : ℕ, cycle (k + d) = cycle k) ∧\n          (∀ i j : ℕ, i < d → j < d → cycle i = cycle j → i = j) ∧\n          (∀ k j : ℕ, j < a k → directive (starts k + j) = cycle k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The directive word is regular of period $d$ if the first $d$ block letters are pairwise distinct and the sequence of block letters is $(x_1\\cdots x_d)^\\omega$.",
+      "id": "regular-cycle",
+      "lean_fragment": "(∀ k : ℕ, cycle (k + d) = cycle k) ∧\n          (∀ i j : ℕ, i < d → j < d → cycle i = cycle j → i = j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "K(d)=\\bigl\\{\\operatorname{dio}(t)\\mid t\\in X_d,\\ \\ d=2\\ \\text{or}\\ \\limsup_{k\\to\\infty}a_k\\ge 3\\bigr\\},",
+      "id": "restricted-spectrum",
+      "lean_fragment": "(d = 2 ∨ ∀ N : ℕ, ∃ k : ℕ, N ≤ k ∧ 3 ≤ a k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $\\Delta=y_1y_2\\cdots$ letter by letter, set $u_1=\\varepsilon$ and let $u_{k+1}$ be the shortest palindrome with prefix $u_k y_k$.",
+      "id": "palindromic-closure",
+      "lean_fragment": "central 0 = [] ∧\n          (∀ k : ℕ,\n            let initial := central k ++ [directive k]\n            let closedWord := central (k + 1)\n            closedWord.reverse = closedWord ∧\n              hasPrefix initial closedWord ∧\n              ∀ p : List (Fin d), p.reverse = p → hasPrefix initial p →\n                closedWord.length ≤ p.length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The standard episturmian word directed by $\\Delta$ is the limit of these prefixes. A word is episturmian with directive $\\Delta$ if it has the same set of finite factors as that standard word.",
+      "id": "factor-language",
+      "lean_fragment": "(∀ v : List (Fin d),\n            (∃ i : ℕ, List.ofFn (fun j : Fin v.length => t (i + j.val)) = v) ↔\n              ∃ (k : ℕ) (beforeFactor afterFactor : List (Fin d)),\n                central k = beforeFactor ++ v ++ afterFactor)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Diophantine exponent $\\operatorname{dio}(t)$ is the supremum, allowing $+\\infty$, of real $\\rho$ for which there are arbitrarily long prefixes $UV^e$ of $t$ with $V$ nonempty, $e\\ge 1$, and $|UV^e|/|UV|\\ge\\rho$. A fractional power consists of whole copies of $V$ followed by a prefix of $V$.",
+      "id": "diophantine-exponent",
+      "lean_fragment": "sSup {ρ : EReal | ∃ r : ℝ, ρ = (r : EReal) ∧\n          ∀ N : ℕ, ∃ u p n : ℕ,\n            0 < p ∧ N ≤ n ∧ u + p ≤ n ∧\n            (∀ j : ℕ, u + j + p < n → t (u + j) = t (u + j + p)) ∧\n            r ≤ (n : ℝ) / ((u + p : ℕ) : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the least element of $K(d)$ for every $d\\ge 2$. Give the value in terms of $d$, prove that it bounds every element of $K(d)$ from below, and show that an eligible word attains it. If for some $d$ the spectrum has no least element, prove nonexistence for that $d$.",
+      "id": "least-element",
+      "lean_fragment": "∃ m : EReal,\n      (∃ t : ℕ → Fin d, eligible t ∧ dio t = m) ∧\n      ∀ t : ℕ → Fin d, eligible t → m ≤ dio t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-92e75bb893c4b924fc79a45e44c13118d34e29a3",
+  "reading": {
+    "en": {
+      "contribution": "The statement specifies the regular directive, the binary exception, the factor language of the directed standard word, and the prefix definition of the exponent. The formal target asks for an attainable lower bound in each period, and the written question asks for the value or a proof of nonexistence at a specified period.",
+      "credit": "Jarkko Peltomäki posed the question and proved the strict lower bound of two. He credits Yann Bugeaud and Dong Han Kim with the optimal lower bound for binary words.",
+      "motivation": "A universal strict lower bound is known for this restricted spectrum. The question asks which Diophantine exponent is smallest at each period and whether the optimal lower bound is realized by a word.",
+      "statement": "For each integer $d\\ge 2$, let $X_d$ be the set of regular episturmian words of period $d$. Write $(a_k)_{k\\ge 1}$ for the partial quotients of the word under consideration and put\n$$\nK(d)=\\bigl\\{\\operatorname{dio}(t)\\mid t\\in X_d,\\ \\ d=2\\ \\text{or}\\ \\limsup_{k\\to\\infty}a_k\\ge 3\\bigr\\},\n$$\nwhere the disjunction is a condition on words in $X_d$.\n\nDetermine the least element of $K(d)$ for every $d\\ge 2$. Give the value in terms of $d$, prove that it bounds every element of $K(d)$ from below, and show that an eligible word attains it. If for some $d$ the spectrum has no least element, prove nonexistence for that $d$.",
+      "title": "Least Diophantine exponent in Peltomäki’s restricted spectrum"
+    },
+    "zh": {
+      "contribution": "题面给出规则指令词、二元例外、标准词的有限因子语言和按前缀定义的丢番图指数。形式化目标要求每个周期都有可达的全谱下界，题面还要求确定其值，或者证明指定周期没有最小元。",
+      "credit": "Jarkko Peltomäki 提出了本题，并证明限定谱中每个指数严格大于二。他将二元情形的最优下界归功于 Yann Bugeaud 与 Dong Han Kim。",
+      "motivation": "已有结果给出限定谱中所有指数均严格大于二。本题要求确定每个周期的最小丢番图指数，并查明最优下界能否由符合条件的词达到。",
+      "statement": "对每个整数 $d\\ge 2$，令 $X_d$ 为周期为 $d$ 的规则上斯图姆词的集合。以 $(a_k)_{k\\ge 1}$ 表示所考察的词的部分商，定义\n$$\nK(d)=\\bigl\\{\\operatorname{dio}(t)\\mid t\\in X_d,\\ \\ d=2\\ \\text{或}\\ \\limsup_{k\\to\\infty}a_k\\ge 3\\bigr\\},\n$$\n其中析取条件施加于 $X_d$ 中的词。\n\n对每个 $d\\ge 2$ 求 $K(d)$ 的最小元。给出该值关于 $d$ 的表达或刻画，证明它是 $K(d)$ 的下界，并证明有符合条件的词达到这个值。若某个 $d$ 对应的谱没有最小元，则证明该情形下最小元不存在。",
+      "title": "Peltomäki 限定谱中的最小丢番图指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001954-770E-LeastDiophantineExponentOfRegularEpisturmianWords",
+  "review_scope": {
+    "boundary_cases": "The period two branch uses every regular binary word. The other branch includes unbounded lengths. The fractional power includes one complete copy, and the empty initial word and exact multiple lengths are permitted.",
+    "correspondence": {
+      "conclusion": "At every eligible period there is an attained exponent at most every exponent in the restricted spectrum. The written answer is to identify the value or prove the failure of attainment for a specific period.",
+      "correspondence": "The final conjuncts exhibit an eligible word realizing the value and impose the correct lower-bound direction for every eligible word. The explicit value or characterization is requested in the frozen statement. The Lean conclusion is the existential optimality and attainment claim.",
+      "definitions": "Definition One dot One and Section Two specify the exponent and fractional powers. Section Three defines the standard word through palindromic closure and uses factor-language equality. Definition Three dot Four specifies regularity.",
+      "hypotheses": "The period is at least two and the block letters run through a cycle of distinct letters. In the binary case all positive run lengths qualify. At larger periods, infinitely many block lengths must be at least three.",
+      "reviewer": "site-review-7Z26N-bc7VKTcKpBhc0XJ95PpzZjuLFYjf8qG2JGVoo",
+      "scope": "The least accumulation point of the restricted spectrum and the infimum of the unrestricted spectrum are separate subquestions. The neighboring optimal lower bound problem overlaps when the bound is attained at a period larger than two.",
+      "source_statement": "The first subquestion of Question Eight dot Six on page forty-six asks for the least element of the restricted Diophantine exponent spectrum defined just above Problem Eight dot Five."
+    },
+    "dependencies": "The target imports Mathlib and states its word and exponent conditions directly. The paper’s strict bound and binary result supply literature context. The finiteness criterion from another question carries no extremal or attainment assertion.",
+    "domains": "Periods and all positions and lengths are natural numbers. Letters are finite indices, words are infinite streams, and the threshold is real. The value of the exponent lies in the extended reals.",
+    "nonvacuity": "Positive constant block lengths of three and a cycle through the finite alphabet define a standard word at every allowed period. Its factor language matches itself, so each eligible class is inhabited and an attaining word remains a substantive requirement.",
+    "preparer": "site-publication-92e75bb893c4b924fc79a45e44c13118d34e29a3",
+    "reviewer": "site-review-7Z26N-bc7VKTcKpBhc0XJ95PpzZjuLFYjf8qG2JGVoo",
+    "source_sha256": "83067ffdb51e512dc8983432e01fe6cd4ad2fceae747dca737c93379d6a56532",
+    "target_digest": "c2ea15bce157801143cdf7e761f62725bc1ea97e6227ec76663d9dea1ffae79a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarkko Peltomäki"
+    ],
+    "locator": "Section Eight, first part of Question Eight dot Six, page forty-six of the third arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Jarkko Peltomäki proved the strict lower bound of two for the restricted class and credited Yann Bugeaud and Dong Han Kim with the optimal lower bound in the binary case.",
+    "revision": "92e75bb893c4b924fc79a45e44c13118d34e29a3",
+    "sha256": "83067ffdb51e512dc8983432e01fe6cd4ad2fceae747dca737c93379d6a56532"
+  },
+  "source_digest": "83067ffdb51e512dc8983432e01fe6cd4ad2fceae747dca737c93379d6a56532",
+  "sources": {
+    "README.md": {
+      "sha256": "83067ffdb51e512dc8983432e01fe6cd4ad2fceae747dca737c93379d6a56532"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    let hasPrefix : List (Fin d) → List (Fin d) → Prop :=\n      fun initial word => ∃ tail : List (Fin d), word = initial ++ tail\n    let eligible : (ℕ → Fin d) → Prop :=\n      fun t =>\n        ∃ (a starts : ℕ → ℕ) (cycle directive : ℕ → Fin d)\n          (central : ℕ → List (Fin d)),\n          (∀ k : ℕ, 0 < a k) ∧\n          starts 0 = 0 ∧\n          (∀ k : ℕ, starts (k + 1) = starts k + a k) ∧\n          (∀ k : ℕ, cycle (k + d) = cycle k) ∧\n          (∀ i j : ℕ, i < d → j < d → cycle i = cycle j → i = j) ∧\n          (∀ k j : ℕ, j < a k → directive (starts k + j) = cycle k) ∧\n          (d = 2 ∨ ∀ N : ℕ, ∃ k : ℕ, N ≤ k ∧ 3 ≤ a k) ∧\n          central 0 = [] ∧\n          (∀ k : ℕ,\n            let initial := central k ++ [directive k]\n            let closedWord := central (k + 1)\n            closedWord.reverse = closedWord ∧\n              hasPrefix initial closedWord ∧\n              ∀ p : List (Fin d), p.reverse = p → hasPrefix initial p →\n                closedWord.length ≤ p.length) ∧\n          (∀ v : List (Fin d),\n            (∃ i : ℕ, List.ofFn (fun j : Fin v.length => t (i + j.val)) = v) ↔\n              ∃ (k : ℕ) (beforeFactor afterFactor : List (Fin d)),\n                central k = beforeFactor ++ v ++ afterFactor)\n    let dio : (ℕ → Fin d) → EReal :=\n      fun t =>\n        sSup {ρ : EReal | ∃ r : ℝ, ρ = (r : EReal) ∧\n          ∀ N : ℕ, ∃ u p n : ℕ,\n            0 < p ∧ N ≤ n ∧ u + p ≤ n ∧\n            (∀ j : ℕ, u + j + p < n → t (u + j) = t (u + j + p)) ∧\n            r ≤ (n : ℝ) / ((u + p : ℕ) : ℝ)}\n    ∃ m : EReal,\n      (∃ t : ℕ → Fin d, eligible t ∧ dio t = m) ∧\n      ∀ t : ℕ → Fin d, eligible t → m ≤ dio t\n",
+    "state": "preparing",
+    "target_digest": "c2ea15bce157801143cdf7e761f62725bc1ea97e6227ec76663d9dea1ffae79a"
+  },
+  "target_id": "proposition"
+}

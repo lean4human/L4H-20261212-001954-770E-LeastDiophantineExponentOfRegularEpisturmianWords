@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001954-770E-LeastDiophantineExponentOfRegularEpisturmianWords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $d\\ge 2$, let $X_d$ be the set of regular episturmian words of period $d$. Write $(a_k)_{k\\ge 1}$ for the partial quotients of the word under consideration and put\n$$\nK(d)=\\bigl\\{\\operatorname{dio}(t)\\mid t\\in X_d,\\ \\ d=2\\ \\text{or}\\ \\limsup_{k\\to\\infty}a_k\\ge 3\\bigr\\},\n$$\nwhere the disjunction is a condition on words in $X_d$.\n\nDetermine the least element of $K(d)$ for every $d\\ge 2$. Give the value in terms of $d$, prove that it bounds every element of $K(d)$ from below, and show that an eligible word attains it. If for some $d$ the spectrum has no least element, prove nonexistence for that $d$.",
+          "title": "Least Diophantine exponent in Peltomäki’s restricted spectrum",
+          "value": "Determining the minimum identifies the smallest realized exponent in each restricted spectrum and supplies a matching lower bound and an attaining word whenever a minimum exists."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 2$，令 $X_d$ 为周期为 $d$ 的规则上斯图姆词的集合。以 $(a_k)_{k\\ge 1}$ 表示所考察的词的部分商，定义\n$$\nK(d)=\\bigl\\{\\operatorname{dio}(t)\\mid t\\in X_d,\\ \\ d=2\\ \\text{或}\\ \\limsup_{k\\to\\infty}a_k\\ge 3\\bigr\\},\n$$\n其中析取条件施加于 $X_d$ 中的词。\n\n对每个 $d\\ge 2$ 求 $K(d)$ 的最小元。给出该值关于 $d$ 的表达或刻画，证明它是 $K(d)$ 的下界，并证明有符合条件的词达到这个值。若某个 $d$ 对应的谱没有最小元，则证明该情形下最小元不存在。",
+          "title": "Peltomäki 限定谱中的最小丢番图指数",
+          "value": "确定最小元可给出各限定谱中实际达到的最小丢番图指数。在最小元存在的情形，解答需给出相符的下界和达到该界的词。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarkko Peltomäki"
+        ],
+        "locator": "Section Eight, first part of Question Eight dot Six, page forty-six of the third arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Jarkko Peltomäki proved the strict lower bound of two for the restricted class and credited Yann Bugeaud and Dong Han Kim with the optimal lower bound in the binary case.",
+        "revision": "92e75bb893c4b924fc79a45e44c13118d34e29a3",
+        "sha256": "83067ffdb51e512dc8983432e01fe6cd4ad2fceae747dca737c93379d6a56532"
+      },
+      "state": "preparing",
+      "target_digest": "c2ea15bce157801143cdf7e761f62725bc1ea97e6227ec76663d9dea1ffae79a"
+    }
+  }
 }
